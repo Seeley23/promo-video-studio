@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #proof-stage { position: absolute; inset: 0; background: var(--color-ground); overflow: hidden; }
+    #proof-bg { position: absolute; inset: 0; }
+    #proof-bg img { width: 1920px; height: 1080px; object-fit: cover; display: block; }
+    #proof-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,14,47,.82) 0%, rgba(18,14,47,.7) 55%, rgba(18,14,47,.9) 100%); }
+    #pf-k { position: absolute; left: 0; width: 1920px; top: 150px; text-align: center; font: 700 40px/1 "Oxygen"; letter-spacing: .18em; text-transform: uppercase; color: #9F8BFF; }
+    #pf-t { position: absolute; left: 0; width: 1920px; top: 220px; text-align: center; font: 700 96px/1.1 "Oxygen"; letter-spacing: -0.02em; }
+    #pf-chips { position: absolute; left: 100px; width: 1720px; top: 420px; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+    .pf-chip { height: 76px; padding: 0 36px; border-radius: 99px; border: 2px solid rgba(187,93,238,.7); background: rgba(92,68,236,.22); display: flex; align-items: center; font: 700 34px/1 "Oxygen"; }
+    #pf-lk { position: absolute; left: 0; width: 1920px; top: 640px; text-align: center; font: 400 34px/1 "Oxygen"; color: var(--color-soft); }
+    #pf-logos { position: absolute; left: 160px; width: 1600px; top: 720px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 60px; align-items: center; justify-items: center; }
+    .pf-logo { max-width: 300px; max-height: 70px; width: auto; height: 70px; object-fit: contain; }
+  </style>
+  <div id="root" data-composition-id="proof" data-width="1920" data-height="1080">
+    <div id="proof-stage" class="clip" data-start="0" data-duration="6.6" data-track-index="0" data-layout-allow-overlap>
+      <div id="proof-bg"><img src="assets/bg/press-8.jpg" alt="" /></div>
+      <div id="proof-shade"></div>
+      <p id="pf-k">Blockchain that works</p>
+      <h2 id="pf-t">Working products. Real integrations.</h2>
+      <div id="pf-chips"><span class="pf-chip">Real World Assets</span><span class="pf-chip">Digital Product Passport</span><span class="pf-chip">Internet of Things</span><span class="pf-chip">Access Control</span><span class="pf-chip">SkeyBOX</span></div>
+      <p id="pf-lk">Skey Network Partnerships</p>
+      <div id="pf-logos"><img class="pf-logo" src="assets/partners/partnership-orange-white.svg" alt="orange" /><img class="pf-logo" src="assets/partners/partnership-chainlink-white.svg" alt="chainlink" /><img class="pf-logo" src="assets/partners/partnership-teltonika-white.svg" alt="teltonika" /><img class="pf-logo" src="assets/partners/partnership-mazury-airport-white.svg" alt="mazury-airport" /><img class="pf-logo" src="assets/partners/partnership-caruma-white.svg" alt="caruma" /><img class="pf-logo" src="assets/partners/partnership-waste24-white.svg" alt="waste24" /><img class="pf-logo" src="assets/partners/partnership-go2nft-white.svg" alt="go2nft" /><img class="pf-logo" src="assets/partners/partnership-copernicoin-white.svg" alt="copernicoin" /></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#proof-stage", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.inOut" }, 0);
+      // Zoom past the baked-in logo corner of the press image, then drift slowly.
+      tl.fromTo("#proof-bg", { scale: 1.32, transformOrigin: "100% 100%" }, { scale: 1.42, transformOrigin: "100% 100%", duration: 6.6, ease: "none" }, 0);
+      tl.fromTo("#pf-k", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.4);
+      tl.fromTo("#pf-t", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 0.7);
+      tl.fromTo(".pf-chip", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.15, ease: "power3.out" }, 1.5);
+      tl.fromTo("#pf-lk", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 2.6);
+      tl.fromTo(".pf-logo", { opacity: 0, y: 12 }, { opacity: 0.92, y: 0, duration: 0.5, stagger: 0.1, ease: "power2.out" }, 2.8);
+      window.__timelines["proof"] = tl;
+    })();
+  </script>
+</template>

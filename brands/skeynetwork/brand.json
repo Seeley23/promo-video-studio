@@ -1,0 +1,31 @@
+{
+  "name": "Skey Network",
+  "url": "skey.network",
+  "language": "en",
+  "colors": {
+    "ground": "#120E2F",
+    "card": "#1B1640",
+    "ink": "#FFFFFF",
+    "muted": "#C9C3F2",
+    "border": "#5C44EC",
+    "accent": "#5C44EC",
+    "accentInk": "#FFFFFF",
+    "gradient": ["#3495FF", "#5C44EC", "#BB5DEE"],
+    "light": "#FAFAFC"
+  },
+  "fonts": {
+    "display": { "family": "Oxygen", "weight": 700 },
+    "body": { "family": "Oxygen", "weight": 400 }
+  },
+  "logo": {
+    "file": "skey-logo-basic.svg",
+    "onDark": false,
+    "note": "https://skey.network/images/skey-logo-basic.svg (napis czarny). skey-logo-white.svg = ten sam plik z napisem białym na ciemne tło."
+  },
+  "cta": { "label": "skey.network", "url": "skey.network" },
+  "voice": { "provider": "none", "voiceId": "", "language": "en" },
+  "source": {
+    "repo": "",
+    "notes": "Tylko strona (2026-12-01). Font z computed style (Oxygen), kolory z gradientu logo i tekstu #120E2F. Zdjęcia: oficjalna paczka skey.network/downloads/images.zip (wypalone logo w rogu – kadrować)."
+  }
+}

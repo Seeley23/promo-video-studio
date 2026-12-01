@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #execution-stage { position: absolute; inset: 0; background: var(--color-ground); overflow: hidden; }
+    #execution-bg { position: absolute; inset: 0; }
+    #execution-bg img { width: 1920px; height: 1080px; object-fit: cover; display: block; }
+    #execution-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(18,14,47,.45) 0%, rgba(18,14,47,.78) 75%); }
+    #ex-l1 { position: absolute; left: 0; width: 1920px; top: 330px; text-align: center; font: 400 64px/1.2 "Oxygen"; color: var(--color-soft); }
+    #ex-l2 { position: absolute; left: 0; width: 1920px; top: 470px; text-align: center; font: 700 170px/1.1 "Oxygen"; letter-spacing: -0.03em; }
+  </style>
+  <div id="root" data-composition-id="execution" data-width="1920" data-height="1080">
+    <div id="execution-stage" class="clip" data-start="0" data-duration="5.4" data-track-index="0" data-layout-allow-overlap>
+      <div id="execution-bg"><img src="assets/bg/press-5.jpg" alt="" /></div>
+      <div id="execution-shade"></div>
+      <p id="ex-l1">But promises don't create utility.</p>
+      <h2 id="ex-l2"><span class="grad">Execution does.</span></h2>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#execution-stage", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.inOut" }, 0);
+      // Zoom past the baked-in logo corner of the press image, then drift slowly.
+      tl.fromTo("#execution-bg", { scale: 1.32, transformOrigin: "100% 100%" }, { scale: 1.42, transformOrigin: "100% 100%", duration: 5.4, ease: "none" }, 0);
+      tl.fromTo("#ex-l1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 0.4);
+      tl.fromTo("#ex-l2", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 1.0, ease: "expo.out" }, 1.6);
+      window.__timelines["execution"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #open-stage { position: absolute; inset: 0; background: var(--color-ground); overflow: hidden; }
+    #open-bg { position: absolute; inset: 0; }
+    #open-bg img { width: 1920px; height: 1080px; object-fit: cover; display: block; }
+    #open-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(18,14,47,.45) 0%, rgba(18,14,47,.78) 75%); }
+    .c-line { position: absolute; left: 0; width: 1920px; text-align: center; font: 700 104px/1.1 "Oxygen"; letter-spacing: -0.02em; }
+    #open-l1 { top: 400px; } #open-l2 { top: 560px; font-size: 64px; font-weight: 400; color: var(--color-soft); }
+  </style>
+  <div id="root" data-composition-id="open" data-width="1920" data-height="1080">
+    <div id="open-stage" class="clip" data-start="0" data-duration="5.6" data-track-index="0" data-layout-allow-overlap>
+      <div id="open-bg"><img src="assets/bg/press-12.jpg" alt="" /></div>
+      <div id="open-shade"></div>
+      <h1 class="c-line" id="open-l1">Crypto has grown up.</h1>
+      <p class="c-line" id="open-l2">The next phase will be different.</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+      // Zoom past the baked-in logo corner of the press image, then drift slowly.
+      tl.fromTo("#open-bg", { scale: 1.32, transformOrigin: "100% 100%" }, { scale: 1.42, transformOrigin: "100% 100%", duration: 5.6, ease: "none" }, 0);
+      tl.fromTo("#open-l1", { opacity: 0.35, y: 10 }, { opacity: 1, y: 0, duration: 1.1, ease: "power3.out" }, 0);
+      tl.fromTo("#open-l2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 1.0, ease: "power3.out" }, 2.0);
+      window.__timelines["open"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #end-stage { position: absolute; inset: 0; background: var(--color-ground); overflow: hidden; }
+    #end-bg { position: absolute; inset: 0; }
+    #end-bg img { width: 1920px; height: 1080px; object-fit: cover; display: block; }
+    #end-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(18,14,47,.45) 0%, rgba(18,14,47,.78) 75%); }
+    #en-logo { position: absolute; left: 660px; top: 230px; width: 600px; height: auto; }
+    #en-l1 { position: absolute; left: 0; width: 1920px; top: 500px; text-align: center; font: 700 88px/1.1 "Oxygen"; letter-spacing: -0.02em; }
+    #en-l2 { position: absolute; left: 0; width: 1920px; top: 640px; text-align: center; font: 400 56px/1.2 "Oxygen"; color: var(--color-soft); }
+    #en-url { position: absolute; left: 0; width: 1920px; top: 820px; text-align: center; font: 700 40px/1 "Oxygen"; letter-spacing: .06em; color: #9F8BFF; }
+  </style>
+  <div id="root" data-composition-id="end" data-width="1920" data-height="1080">
+    <div id="end-stage" class="clip" data-start="0" data-duration="5" data-track-index="0" data-layout-allow-overlap>
+      <div id="end-bg"><img src="assets/bg/press-1.jpg" alt="" /></div>
+      <div id="end-shade"></div>
+      <img id="en-logo" src="assets/img/skey-logo-white.svg" alt="Skey Network" />
+      <h2 id="en-l1">We're SkeyNetwork.</h2>
+      <p id="en-l2">Utility has always been the goal. <b class="grad">It still is.</b></p>
+      <p id="en-url">skey.network</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#end-stage", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.inOut" }, 0);
+      // Zoom past the baked-in logo corner of the press image, then drift slowly.
+      tl.fromTo("#end-bg", { scale: 1.32, transformOrigin: "100% 100%" }, { scale: 1.42, transformOrigin: "100% 100%", duration: 5, ease: "none" }, 0);
+      tl.fromTo("#en-logo", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 1.0, ease: "expo.out" }, 0.3);
+      tl.fromTo("#en-l1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 0.9);
+      tl.fromTo("#en-l2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 1.7);
+      tl.fromTo("#en-url", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 2.4);
+      window.__timelines["end"] = tl;
+    })();
+  </script>
+</template>
